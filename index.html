@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyMind AI — Powered by Groq</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <div class="bg-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">StudyMind<span class="logo-ai">AI</span></span>
+      <span class="groq-badge">via Groq</span>
+    </div>
+    <nav class="nav-pills">
+      <button class="pill active" data-mode="chat">💬 Ask</button>
+      <button class="pill" data-mode="quiz">🎯 Quiz Me</button>
+      <button class="pill" data-mode="summarize">📄 Summarize</button>
+      <button class="pill" data-mode="tips">💡 Study Tips</button>
+    </nav>
+    <div class="api-status" id="apiStatus">
+      <span class="status-dot"></span> Ready
+    </div>
+  </header>
+
+  <!-- API Key Setup Banner -->
+  <div class="setup-banner" id="setupBanner">
+    <div class="setup-inner">
+      <span>🔑 Enter your <strong>FREE</strong> Groq API key to activate — No credit card needed!</span>
+      <div class="setup-input-row">
+        <input type="password" id="apiKeyInput" placeholder="gsk_..." />
+        <button onclick="saveApiKey()">Activate</button>
+      </div>
+      <a href="https://console.groq.com/keys" target="_blank" class="get-key-link">
+        Get your FREE key at console.groq.com/keys →
+      </a>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <main class="main" id="mainLayout">
+
+    <!-- LEFT: Agent Panel -->
+    <aside class="agent-panel">
+      <div class="agent-avatar">
+        <div class="avatar-ring">
+          <div class="avatar-face">🧠</div>
+        </div>
+        <div class="agent-info">
+          <h3>StudyMind Agent</h3>
+          <p>Llama 3 via Groq</p>
+          <span class="agent-badge">🟢 Free Forever</span>
+        </div>
+      </div>
+
+      <div class="mode-selector">
+        <h4>Agent Mode</h4>
+        <div class="mode-list">
+          <div class="mode-card active" data-mode="chat">
+            <span class="mode-icon">💬</span>
+            <div>
+              <strong>Chat & Ask</strong>
+              <small>Ask anything academic</small>
+            </div>
+          </div>
+          <div class="mode-card" data-mode="quiz">
+            <span class="mode-icon">🎯</span>
+            <div>
+              <strong>Quiz Generator</strong>
+              <small>Test your knowledge</small>
+            </div>
+          </div>
+          <div class="mode-card" data-mode="summarize">
+            <span class="mode-icon">📄</span>
+            <div>
+              <strong>Summarizer</strong>
+              <small>Condense any topic</small>
+            </div>
+          </div>
+          <div class="mode-card" data-mode="tips">
+            <span class="mode-icon">💡</span>
+            <div>
+              <strong>Study Tips</strong>
+              <small>Personalized advice</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-topics">
+        <h4>Quick Topics</h4>
+        <div class="topic-tags">
+          <span class="tag" onclick="quickTopic('Mathematics')">📐 Math</span>
+          <span class="tag" onclick="quickTopic('Physics')">⚛️ Physics</span>
+          <span class="tag" onclick="quickTopic('Chemistry')">🧪 Chemistry</span>
+          <span class="tag" onclick="quickTopic('Biology')">🧬 Biology</span>
+          <span class="tag" onclick="quickTopic('History')">📜 History</span>
+          <span class="tag" onclick="quickTopic('Computer Science')">💻 CS</span>
+          <span class="tag" onclick="quickTopic('English Literature')">📚 English</span>
+          <span class="tag" onclick="quickTopic('Economics')">📊 Economics</span>
+        </div>
+      </div>
+
+      <div class="session-stats">
+        <h4>Session Stats</h4>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span id="questionsCount">0</span>
+            <label>Questions</label>
+          </div>
+          <div class="stat-box">
+            <span id="quizzesCount">0</span>
+            <label>Quizzes</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="model-info">
+        <h4>Model</h4>
+        <div class="model-card">
+          <span>🦙</span>
+          <div>
+            <strong>Llama 3.3 70B</strong>
+            <small>Fast · Free · Powerful</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: Chat Area -->
+    <section class="chat-section">
+
+      <div class="chat-header">
+        <div class="mode-title">
+          <span id="modeTitleIcon">💬</span>
+          <h2 id="modeTitleText">Ask Me Anything</h2>
+        </div>
+        <button class="clear-btn" onclick="clearChat()">🗑 Clear</button>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages-container" id="messagesContainer">
+        <div class="welcome-card">
+          <div class="welcome-emoji">🎓</div>
+          <h3>Welcome to StudyMind AI!</h3>
+          <p>Powered by <strong>Groq + Llama 3</strong> — completely free, no credit card needed.</p>
+          <p>I can answer academic questions, generate quizzes, summarize topics, and give personalized study tips.</p>
+          <p class="welcome-hint">Enter your free Groq key above to get started!</p>
+        </div>
+      </div>
+
+      <!-- Quiz Area -->
+      <div class="quiz-area" id="quizArea" style="display:none;"></div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="input-hint" id="inputHint">Ask any academic question...</div>
+        <div class="input-row">
+          <textarea
+            id="userInput"
+            placeholder="e.g. Explain Newton's laws of motion..."
+            rows="1"
+            onkeydown="handleKey(event)"
+            oninput="autoResize(this)"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <span id="sendIcon">➤</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
